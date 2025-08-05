@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Sakire Ipek Demircan Aktas">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic Eight Ball</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #cc66ff;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #cc66ff;
+    }
+
+    p {
+      color: #cc66ff;
+    }
+
+    #responseBox {
+      margin-top: 30px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #cc66ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Magic Eight Ball</h1>
+  <p>Ask yes/no questions and see what the Magic Eight Ball reveals.</p>
+  <p id="responseBox">Waiting for your question...</p>
+
+  <script>
+    //Array of responses
+    let responses = [
+      "The stars say yes.",
+      "Not in this lifetime.",
+      "Ask again later.",
+      "It is your destiny.",
+      "Dark clouds say no.",
+      "A surprise awaits, be ready.",
+      "The answer is hidden for now.",
+      "Yes but with consequences."
+    ];
+    // Variable declarations
+    let userQuestion;
+    let randomIndex;
+    let reply;
+
+    // Start loop for repeated questioning
+    while (true) {
+      // Prompt the user for a yes/no question
+      userQuestion = prompt("What is your yes/no question? (Type 'stop' to quit):");
+
+      // Check if user wants to stop
+      if (!userQuestion || userQuestion.trim().toLowerCase() === "stop") {
+        document.getElementById("responseBox").innerText = "The spirits have spoken. Farewell.";
+        break;
+      }
+
+      // Pick a random response index
+      randomIndex = Math.floor(Math.random() * responses.length);
+      reply = responses[randomIndex];
+
+      // Display the chosen response on the page
+      document.getElementById("responseBox").innerText = reply;
+      // Also show the response in an alert box
+      alert("Magic Eight Ball says: " + reply);
+    }
+  </script>
+</body>
+</html>
